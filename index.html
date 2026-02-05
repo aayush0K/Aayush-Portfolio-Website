@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aayush - Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: rgb(10, 10, 44);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 80px;
+      background-color: rgb(5, 5, 94);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgb(73, 25, 163);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul li {
+      list-style: none;
+      margin: 0 23px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: rgb(133, 133, 235);
+      font-size: 1.02rem;
+    }
+
+    .left {
+      font-size: 1.5rem;
+    }
+
+    .firstsection {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin: 60px 0;
+      flex-wrap: wrap;
+    }
+
+    .firstsection>div {
+      width: 40%;
+    }
+
+    .leftsection {
+      font-size: 3rem;
+    }
+
+    .purple {
+      color: rgb(156, 40, 156);
+    }
+
+    #element {
+      color: rgb(156, 40, 156);
+    }
+
+    .button {
+      padding: 40px 0;
+    }
+
+    .leftsection .btn {
+      padding: 12px 20px;
+      background-color: rgb(86, 28, 194);
+      color: white;
+      border: 2px solid white;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .leftsection .btn:hover {
+      background-color: white;
+      color: rgb(86, 28, 194);
+    }
+
+    .rightsection img {
+      width: 70%;
+      border-radius: 50%;
+      border: 3px solid rgb(86, 28, 194);
+    }
+
+    hr {
+      background-color: rgb(86, 28, 194);
+      border: 0;
+      height: 1px;
+      margin: 60px 130px;
+    }
+
+    section h1 {
+      color: rgb(12, 12, 190);
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2rem;
+    }
+
+    #about {
+      text-align: center;
+      padding: 80px 12%;
+    }
+
+    #about p {
+      color: rgb(221, 221, 221);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    #services {
+      text-align: center;
+      padding: 80px 10%;
+    }
+
+    .service-container {
+      display: flex;
+      justify-content: space-evenly;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .service-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgb(86, 28, 194);
+      padding: 30px;
+      border-radius: 10px;
+      width: 280px;
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 10px rgb(86, 28, 194);
+    }
+
+    .service-card h3 {
+      color: rgb(156, 40, 156);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: rgb(220, 220, 220);
+      font-size: 0.9rem;
+    }
+
+    #projects {
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgb(86, 28, 194);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 12px rgb(86, 28, 194);
+    }
+
+    .project-card h3 {
+      color: rgb(156, 40, 156);
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: rgb(220, 220, 220);
+      font-size: 0.9rem;
+    }
+
+    #contact {
+      text-align: center;
+      padding: 80px 10%;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-family: 'Poppins';
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgb(200, 200, 200);
+    }
+
+    input {
+      height: 40px;
+    }
+
+    textarea {
+      height: 100px;
+      resize: none;
+    }
+
+    button.submit-btn {
+      background-color: rgb(86, 28, 194);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button.submit-btn:hover {
+      background-color: white;
+      color: rgb(86, 28, 194);
+    }
+
+    /* Success Message */
+    #success-message {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      color: #00ff90;
+      font-size: 1.1rem;
+      font-weight: 500;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      background-color: rgb(32, 6, 44);
+      text-align: center;
+      padding: 30px 0 10px;
+      color: gray;
+      border-top: 1px solid rgb(86, 28, 194);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 15px;
+    }
+
+    .social-links a {
+      font-size: 28px;
+      text-decoration: none;
+      transition: 0.3s ease-in-out;
+    }
+
+    .social-links i {
+      color: white;
+      transition: 0.3s ease-in-out;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .firstsection {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .firstsection>div {
+        width: 80%;
+      }
+
+      .service-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script src="https://kit.fontawesome.com/a2e0c5521d.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="left">Aayush's Portfolio</div>
+      <div class="right">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="firstsection">
+      <div class="leftsection">
+        Hi, My name is <span class="purple">Aayush</span>
+        <div>and I am a passionate </div>
+        <span id="element"></span>
+        <div class="button">
+          <a href="Aayush_resume.pdf" class="btn" download>Download Resume</a>
+          <a href="https://github.com/aayush0K" class="btn" target="_blank">Visit Github</a>
+        </div>
+      </div>
+      <div class="rightsection">
+        <img src="me.webp" alt="">
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="about">
+      <h1>About Me</h1>
+      <p>
+        Hello! I’m Aayush, a passionate and detail-oriented web developer who loves to transform ideas into interactive,
+        functional, and visually engaging websites. I specialize in full stack web development — from crafting elegant
+        front-end designs to managing efficient back-end systems.
+        <br><br>
+        I am currently pursuing a <strong>Bachelor’s degree in Computer Science and Engineering</strong> at
+        <strong>CMR Institute of Technology</strong>, where I’m expanding my technical expertise and problem-solving
+        skills.
+        My interests lie in creating modern, user-focused digital experiences and continuously learning emerging
+        technologies
+        in the world of web development.
+      </p>
+    </section>
+
+    <hr>
+
+    <section id="services">
+      <h1>Services</h1>
+      <div class="service-container">
+        <div class="service-card">
+          <h3>Frontend Development</h3>
+          <p>Creating fast, responsive, and interactive interfaces using HTML, CSS, and JavaScript frameworks.</p>
+        </div>
+        <div class="service-card">
+          <h3>UI/UX Design</h3>
+          <p>Designing modern and intuitive layouts that focus on user engagement and accessibility.</p>
+        </div>
+        <div class="service-card">
+          <h3>Backend Development</h3>
+          <p>Building scalable APIs and integrating database systems to support dynamic applications.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="projects">
+      <h1>Projects</h1>
+      <div class="project-grid">
+        <div class="project-card">
+          <h3>Portfolio Website</h3>
+          <p>A responsive personal portfolio showcasing my skills and previous works.</p>
+        </div>
+        <div class="project-card">
+          <h3>Maze Game</h3>
+          <p>An interactive maze game built using JavaScript and HTML Canvas.</p>
+        </div>
+        <div class="project-card">
+          <h3>Weather App</h3>
+          <p>A live weather application that fetches data from public APIs and displays it dynamically.</p>
+        </div>
+        <div class="project-card">
+          <h3>Automobile Services Website</h3>
+          <p>A dynamic web app for booking vehicle maintenance and repair services online.</p>
+        </div>
+        <div class="project-card">
+          <h3>Restaurant Management System</h3>
+          <p>A system to manage orders, reservations, and billing efficiently with database integration.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h1>Contact Me</h1>
+      <form action="https://formsubmit.co/aayush1151980@gmail.com" method="POST" id="contact-form">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+
+        <input type="hidden" name="_subject" value="New message from your portfolio!">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="http://127.0.0.1:3000/#success">
+
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+
+      <!-- Success message -->
+      <div id="success-message">✅ Message successfully sent to <strong>Aayush!</strong></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="social-links">
+      <a href="https://facebook.com" target="_blank"><img width="23px" src="Facebook_logo_(square).png" alt=""><i class="fab fa-facebook-f"></i></a>
+      <a href="https://instagram.com" target="_blank"><img width="23px" src="Instagram_icon.png.webp" alt=""><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/aayush-chaudhary-8966b437b/" target="_blank"><img width="27px" src="icons8-linkedin-48.png" alt=""><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/aayush0K" target="_blank"><img width="25px" src="icons8-github-16.png" alt=""><i class="fab fa-github"></i></a>
+    </div>
+    <p>aayush1151980@gmail.com | All rights reserved © 2025</p>
+  </footer>
+
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script>
+    var typed = new Typed('#element', {
+      strings: ['Full Stack Web Developer', 'UI Designer', 'React Developer', 'UX Enthusiast'],
+      loop: true,
+      typeSpeed: 50,
+    });
+
+    // Display success message after redirect
+    if (window.location.hash === '#success') {
+      document.getElementById('success-message').style.display = 'block';
+      document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
